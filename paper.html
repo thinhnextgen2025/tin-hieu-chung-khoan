@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tài khoản ảo 100 triệu</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef0f3; --line:#dfe2e7;
+  --text:#191919; --text-2:#5f6670; --text-3:#8a909a;
+  --up:#0a8a2a; --down:#c9302c; --hold:#8a6d00; --hold-bg:#fbf3d9;
+  --series-1:#257de0; --series-2:#f47230; --grid:#e9ebef;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#101317; --surface:#191d23; --surface-2:#222831; --line:#2c333d;
+    --text:#efefef; --text-2:#a5abb4; --text-3:#7c838d;
+    --up:#3ccf62; --down:#ff6b63; --hold:#e8c046; --hold-bg:#3a3217;
+    --series-1:#338ced; --series-2:#e76624; --grid:#262c35;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0}
+h2{font-size:15px;margin:18px 0 8px}
+.btn{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;color:inherit;text-decoration:none;font:inherit;cursor:pointer}
+.stat{margin-left:auto;font-size:12px;color:var(--text-2)}
+main{max-width:1180px;margin:0 auto;padding:14px 16px 60px}
+.warn{background:var(--hold-bg);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:12px;color:var(--text-2)} .tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums} .tile .s{font-size:12px;color:var(--text-2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);margin-bottom:6px}
+.legend i{display:inline-block;width:14px;height:2px;margin-right:5px;vertical-align:middle}
+.chartbox{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--text-2);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+td.why{white-space:normal;font-size:12.5px;color:var(--text-2);min-width:240px}
+.up{color:var(--up)} .down{color:var(--down)} .muted{color:var(--text-3)}
+.b{font-weight:700}
+ul.rules{margin:6px 0;padding-left:20px;font-size:13px;color:var(--text-2)}
+.log{font-size:12.5px;color:var(--text-2);max-height:260px;overflow:auto}
+.log div{padding:3px 0;border-bottom:1px dashed var(--line)}
+</style>
+</head>
+<body>
+<header>
+  <a class="btn" href="./">← Bảng tín hiệu</a>
+  <h1>🤖 Tài khoản giao dịch ảo 100 triệu</h1>
+  <span class="stat" id="stat">Đang tải…</span>
+</header>
+<main>
+  <div class="warn">Tiền ảo, <b>không</b> kết nối tài khoản thật. Bot tự mua bán rổ VN30 theo điểm tín hiệu của web, khoảng 15 phút một lần trong giờ giao dịch, để kiểm chứng tín hiệu có hiệu quả không.</div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Lãi/lỗ so với VN-Index</h2>
+  <div class="card">
+    <div class="legend"><span><i style="background:var(--series-1)"></i>Tài khoản ảo</span><span><i style="background:var(--series-2)"></i>VN-Index</span><span class="muted">% thay đổi từ ngày bắt đầu</span></div>
+    <div class="chartbox" id="chart"></div>
+  </div>
+
+  <h2>Đang nắm giữ</h2>
+  <div class="tw"><table><thead><tr><th>Mã</th><th class="num">SL</th><th class="num">Giá vốn</th><th class="num">Giá hiện tại</th><th class="num">Lãi/lỗ</th><th class="num">Cắt lỗ</th><th class="num">Điểm</th><th>Ngày mua</th><th>Bán được từ</th></tr></thead><tbody id="pos"></tbody></table></div>
+
+  <h2>Lịch sử lệnh</h2>
+  <div class="tw"><table><thead><tr><th>Thời gian</th><th>Lệnh</th><th>Mã</th><th class="num">SL</th><th class="num">Giá</th><th class="num">Phí + thuế</th><th class="num">Lãi/lỗ</th><th class="why">Lý do</th></tr></thead><tbody id="trades"></tbody></table></div>
+
+  <h2>Nhật ký bot</h2>
+  <div class="card log" id="log"></div>
+
+  <h2>Luật giao dịch của bot</h2>
+  <div class="card"><ul class="rules" id="rules"></ul></div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const vnd = x => x == null || isNaN(x) ? "–" : Math.round(x).toLocaleString("vi-VN");
+const k2 = x => x == null ? "–" : (+x).toLocaleString("vi-VN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const pct = (x, d = 2) => x == null || isNaN(x) ? "–" : (x > 0 ? "+" : "") + x.toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d}) + "%";
+const cls = x => x > 0 ? "up" : x < 0 ? "down" : "";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tm = iso => new Date(iso).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+function addBiz(date, n) { const d = new Date(date + "T00:00:00Z"); while (n > 0) { d.setUTCDate(d.getUTCDate() + 1); if (d.getUTCDay() % 6) n--; } return d.toISOString().slice(0, 10); }
+const dmy = d => d ? d.split("-").reverse().slice(0, 2).join("/") : "–";
+
+async function load() {
+  let st;
+  try { const r = await fetch("data/paper.json?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) throw 0; st = await r.json(); }
+  catch (e) { st = null; }
+  render(st);
+}
+function render(st) {
+  const R = (st && st.rules) || {startCash: 100e6};
+  if (!st || !st.startDate) {
+    $("stat").textContent = st && st.lastRun ? "Lần chạy gần nhất " + tm(st.lastRun) : "Chưa chạy";
+    $("tiles").innerHTML = `<div class="tile"><div class="k">Trạng thái</div><div class="v">Chờ phiên đầu</div><div class="s">Bot bắt đầu đặt lệnh từ 9:15 phiên giao dịch kế tiếp (thứ Hai 08/12).</div></div>
+      <div class="tile"><div class="k">Vốn ảo</div><div class="v">${vnd(R.startCash)} đ</div></div>`;
+    $("chart").innerHTML = `<div class="muted" style="padding:20px 0">Biểu đồ sẽ có sau phiên đầu tiên.</div>`;
+    $("pos").innerHTML = `<tr><td colspan="9" class="muted">Chưa có.</td></tr>`;
+    $("trades").innerHTML = `<tr><td colspan="8" class="muted">Chưa có lệnh.</td></tr>`;
+    $("log").innerHTML = "";
+    rules(R); return;
+  }
+  $("stat").textContent = "Cập nhật lúc " + tm(st.lastRun) + " · trang tự làm mới mỗi phút";
+  const eq = st.equity, pnl = eq - R.startCash, pnlPct = pnl / R.startCash * 100;
+  const lastD = st.daily[st.daily.length - 1] || {};
+  const vnPct = st.baseVnindex && lastD.vnindex ? (lastD.vnindex / st.baseVnindex - 1) * 100 : null;
+  const sells = st.trades.filter(t => t.side === "BÁN"), wins = sells.filter(t => t.pnl > 0).length;
+  const fees = st.trades.reduce((a, t) => a + t.fee + t.tax, 0);
+  const posVal = eq - st.cash;
+  const prevD = st.daily.length > 1 ? st.daily[st.daily.length - 2].equity : R.startCash;
+  $("tiles").innerHTML = `
+    <div class="tile"><div class="k">Tài sản hiện tại</div><div class="v">${vnd(eq)} đ</div><div class="s">Hôm nay <span class="${cls(eq - prevD)}">${pct((eq / prevD - 1) * 100)}</span></div></div>
+    <div class="tile"><div class="k">Lãi/lỗ từ ${dmy(st.startDate)}</div><div class="v ${cls(pnl)}">${pnl >= 0 ? "+" : ""}${vnd(pnl)} đ</div><div class="s ${cls(pnl)}">${pct(pnlPct)}</div></div>
+    <div class="tile"><div class="k">VN-Index cùng kỳ</div><div class="v ${cls(vnPct)}">${pct(vnPct)}</div><div class="s">Bot ${vnPct == null ? "" : pnlPct >= vnPct ? '<span class="up">thắng</span>' : '<span class="down">thua</span>'} thị trường ${vnPct == null ? "" : pct(pnlPct - vnPct) .replace("+", "")}</div></div>
+    <div class="tile"><div class="k">Tiền mặt · Cổ phiếu</div><div class="v">${(st.cash / eq * 100).toFixed(0)}% · ${(posVal / eq * 100).toFixed(0)}%</div><div class="s">${vnd(st.cash)} đ tiền mặt</div></div>
+    <div class="tile"><div class="k">Lệnh bán đã chốt</div><div class="v">${sells.length ? wins + "/" + sells.length + " lãi" : "0"}</div><div class="s">${st.trades.length} lệnh, phí + thuế ${vnd(fees)} đ</div></div>
+    <div class="tile"><div class="k">Thị trường chung</div><div class="v ${st.marketOk ? "up" : "down"}">${st.marketOk ? "Tốt" : "Yếu"}</div><div class="s">giữ tối đa ${st.marketOk ? R.maxPos : R.maxPosWeak} mã</div></div>`;
+  // vị thế
+  const P = Object.entries(st.positions);
+  $("pos").innerHTML = P.length ? P.map(([s, p]) => {
+    const cost = p.avgCost, cur = p.last * 1000, pl = (cur * (1 - R.sellFee - R.sellTax) - cost) * p.qty, plp = (cur * (1 - R.sellFee - R.sellTax) / cost - 1) * 100;
+    return `<tr><td class="b">${s}</td><td class="num">${vnd(p.qty)}</td><td class="num">${vnd(cost)}</td><td class="num">${vnd(cur)}</td>
+      <td class="num ${cls(pl)}">${pl >= 0 ? "+" : ""}${vnd(pl)} (${pct(plp, 1)})</td><td class="num">${vnd(p.stop * 1000)}</td>
+      <td class="num">${p.lastScore}</td><td>${dmy(p.entryDate)}</td><td>${dmy(addBiz(p.buys[0] ? p.buys[0].date : p.entryDate, R.settleDays))}</td></tr>`;
+  }).join("") : `<tr><td colspan="9" class="muted">Đang giữ 100% tiền mặt.</td></tr>`;
+  // lệnh
+  $("trades").innerHTML = st.trades.length ? [...st.trades].reverse().map(t => `<tr><td>${tm(t.time)}</td>
+    <td class="b ${t.side === "MUA" ? "up" : "down"}">${t.side}</td><td class="b">${t.sym}</td><td class="num">${vnd(t.qty)}</td><td class="num">${vnd(t.price)}</td>
+    <td class="num">${vnd(t.fee + t.tax)}</td><td class="num ${cls(t.pnl)}">${t.pnl == null ? "" : (t.pnl >= 0 ? "+" : "") + vnd(t.pnl) + " (" + pct(t.pnlPct, 1) + ")"}</td>
+    <td class="why">${esc(t.reason)}</td></tr>`).join("") : `<tr><td colspan="8" class="muted">Chưa có lệnh.</td></tr>`;
+  $("log").innerHTML = (st.log || []).slice(-60).reverse().map(l => `<div><span class="muted">${tm(l.time)}</span> ${esc(l.msg)}</div>`).join("") || `<span class="muted">Chưa có ghi chú.</span>`;
+  rules(R);
+  chart(st);
+}
+function rules(R) {
+  $("rules").innerHTML = `
+    <li>Vốn ban đầu ${vnd(R.startCash)} đ, chỉ giao dịch rổ ${R.universe || "VN30"}, lô ${R.lot} cổ phiếu.</li>
+    <li>Mua khi điểm tín hiệu từ ${R.buyScore} trở lên, ưu tiên điểm cao nhất; mỗi mã tối đa ${R.posWeight * 100}% tài sản; tối đa ${R.maxPos} mã (chỉ ${R.maxPosWeak} mã khi VN30 dưới MA50).</li>
+    <li>Không mua mã đang giá trần hoặc đã tăng hơn ${R.maxChgToBuy}% trong phiên; không bán được khi giá sàn.</li>
+    <li>Bán khi điểm xuống ${R.sellScore} trở xuống, hoặc chạm cắt lỗ. Cắt lỗ ban đầu = giá mua − ${R.stopAtr} ATR, sau đó dời lên theo đỉnh − ${R.trailAtr} ATR.</li>
+    <li>Hàng mua về sau T+${R.settleDays} (2 ngày làm việc) mới bán được. Tiền bán dùng mua tiếp ngay (như ứng trước tiền bán ở công ty chứng khoán).</li>
+    <li>Phí mua ${R.buyFee * 100}%, phí bán ${R.sellFee * 100}%, thuế bán ${R.sellTax * 100}%, cộng trượt giá ${R.slippage * 100}% mỗi lệnh.</li>
+    <li>Chỉ đặt lệnh từ 9:15 đến 14:30, khoảng 15 phút một lần (giờ chạy có thể trễ vài phút).</li>`;
+}
+function chart(st) {
+  let pts = st.daily.map(d => ({lbl: dmy(d.date), a: d.equity, v: d.vnindex}));
+  if (pts.length < 2 && st.intraday && st.intraday.length >= 2) pts = st.intraday.map(d => ({lbl: tm(d.time).split(" ").pop(), a: d.equity, v: d.vnindex}));
+  const box = $("chart");
+  if (pts.length < 2) { box.innerHTML = `<div class="muted" style="padding:20px 0">Cần ít nhất 2 điểm dữ liệu để vẽ.</div>`; return; }
+  const base = st.rules.startCash, bv = st.baseVnindex || pts[0].v;
+  const A = pts.map(p => (p.a / base - 1) * 100), V = pts.map(p => p.v && bv ? (p.v / bv - 1) * 100 : null);
+  const W = box.clientWidth || 800, H = 240, P = {l: 44, r: 90, t: 10, b: 22};
+  const all = [...A, ...V.filter(x => x != null), 0], lo = Math.min(...all), hi = Math.max(...all), pad = Math.max((hi - lo) * .1, .5);
+  const y0 = lo - pad, y1 = hi + pad, n = pts.length;
+  const X = i => P.l + i * (W - P.l - P.r) / (n - 1), Y = v => P.t + (1 - (v - y0) / (y1 - y0)) * (H - P.t - P.b);
+  const line = a => a.map((v, i) => v == null ? "" : `${i && a[i - 1] != null ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const ticks = Array.from({length: 5}, (_, k) => y0 + (y1 - y0) * k / 4);
+  const step = Math.ceil(n / 8);
+  const ends = [[A[n - 1], "var(--series-1)", "TK " + pct(A[n - 1], 1)], [V[n - 1], "var(--series-2)", "VNI " + pct(V[n - 1], 1)]].filter(e => e[0] != null).sort((a, z) => z[0] - a[0]);
+  let py = -99; const el = ends.map(e => { const y = Math.max(Y(e[0]) + 4, py + 14); py = y; return `<text x="${W - P.r + 6}" y="${y}" font-size="11" fill="var(--text-2)"><tspan fill="${e[1]}">■</tspan> ${e[2]}</text>`; }).join("");
+  box.innerHTML = `<svg width="${W}" height="${H}" style="display:block">
+    ${ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--grid)"/><text x="${P.l - 6}" y="${Y(t) + 4}" font-size="11" text-anchor="end" fill="var(--text-3)">${t.toFixed(1)}%</text>`).join("")}
+    <line x1="${P.l}" x2="${W - P.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--text-3)" stroke-dasharray="3 3"/>
+    ${pts.map((p, i) => i % step === 0 ? `<text x="${X(i)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="var(--text-3)">${p.lbl}</text>` : "").join("")}
+    <path d="${line(V)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>
+    <path d="${line(A)}" fill="none" stroke="var(--series-1)" stroke-width="2"/>
+    ${el}
+    <line id="xh" y1="${P.t}" y2="${H - P.b}" stroke="var(--text-3)" visibility="hidden"/>
+    <rect id="hit" x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent"/></svg><div class="tip" id="tip"></div>`;
+  const hit = box.querySelector("#hit"), xh = box.querySelector("#xh"), tip = $("tip");
+  const mv = e => {
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - hit.getBoundingClientRect().left;
+    const i = Math.max(0, Math.min(n - 1, Math.round(x / (W - P.l - P.r) * (n - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${pts[i].lbl}</b><br><span style="color:var(--series-1)">■</span> Tài khoản ${vnd(pts[i].a)} đ (${pct(A[i])})<br><span style="color:var(--series-2)">■</span> VN-Index ${k2(pts[i].v)} (${pct(V[i])})`;
+    tip.style.display = "block"; tip.style.left = (X(i) + 200 > W ? X(i) - 210 : X(i) + 10) + "px"; tip.style.top = "8px";
+  };
+  hit.addEventListener("mousemove", mv); hit.addEventListener("touchmove", mv, {passive: true});
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+}
+load(); setInterval(load, 60000);
+</script>
+</body>
+</html>

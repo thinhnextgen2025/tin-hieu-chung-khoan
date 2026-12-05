@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín hiệu cổ phiếu</title>
+<meta name="theme-color" content="#14171c">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f5f6f8; --surface:#ffffff; --surface-2:#eef0f3; --line:#dfe2e7;
+  --text:#191919; --text-2:#5f6670; --text-3:#8a909a;
+  --buy:#0a8a2a; --buy-bg:#e3f4e7; --sell:#c9302c; --sell-bg:#fbe6e5; --hold:#8a6d00; --hold-bg:#fbf3d9;
+  --up:#0a8a2a; --down:#c9302c; --ref:#b58900;
+  --series-1:#257de0; --series-2:#f47230; --ink-series:#191919;
+  --grid:#e9ebef;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#101317; --surface:#191d23; --surface-2:#222831; --line:#2c333d;
+    --text:#efefef; --text-2:#a5abb4; --text-3:#7c838d;
+    --buy:#3ccf62; --buy-bg:#16301e; --sell:#ff6b63; --sell-bg:#3a1c1b; --hold:#e8c046; --hold-bg:#3a3217;
+    --up:#3ccf62; --down:#ff6b63; --ref:#e8c046;
+    --series-1:#338ced; --series-2:#e76624; --ink-series:#e6e6e6;
+    --grid:#262c35;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:10px 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+h1{font-size:17px;margin:0;font-weight:650}
+.idx{display:flex;gap:16px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.idx b{font-weight:600}
+.status{margin-left:auto;font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--text-3);display:inline-block}
+.dot.live{background:var(--up);box-shadow:0 0 0 3px color-mix(in srgb,var(--up) 25%,transparent)}
+button,select,input{font:inherit;color:inherit}
+.btn{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer}
+.btn:hover{border-color:var(--text-3)}
+main{max-width:1280px;margin:0 auto;padding:14px 16px 60px}
+.warn{background:var(--hold-bg);color:var(--text);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.seg button{border:0;background:transparent;padding:5px 11px;border-radius:7px;cursor:pointer;color:var(--text-2)}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+#q{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:5px 10px;width:130px;text-transform:uppercase}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile .k{font-size:12px;color:var(--text-2)}
+.tile .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile .s{font-size:12px;color:var(--text-2)}
+.market{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--text-2);font-weight:600;cursor:pointer;user-select:none;background:var(--surface)}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--surface-2)}
+tbody tr:last-child td{border-bottom:0}
+td.why{white-space:normal;color:var(--text-2);font-size:12.5px;min-width:260px}
+.sym{font-weight:700;letter-spacing:.3px}
+.up{color:var(--up)} .down{color:var(--down)} .ref{color:var(--ref)}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:650}
+.tag.buy{background:var(--buy-bg);color:var(--buy)} .tag.sell{background:var(--sell-bg);color:var(--sell)} .tag.hold{background:var(--hold-bg);color:var(--hold)}
+.score{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+.bar{width:64px;height:8px;background:var(--surface-2);border-radius:4px;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:4px}
+.muted{color:var(--text-3)}
+.foot{margin-top:18px;font-size:12px;color:var(--text-2)}
+.foot details{margin-top:8px}
+/* modal */
+#dlg{border:0;border-radius:14px;padding:0;max-width:920px;width:calc(100% - 24px);background:var(--surface);color:var(--text)}
+#dlg::backdrop{background:rgba(0,0,0,.5)}
+.dh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dh .big{font-size:22px;font-weight:700}
+.db{padding:14px 16px;display:grid;gap:14px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text-2);align-items:center}
+.legend i{display:inline-block;width:14px;height:2px;margin-right:5px;vertical-align:middle}
+.chartbox{position:relative}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);display:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px}
+.reasons div{font-size:13px;display:flex;gap:8px}
+.reasons .pts{min-width:34px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.kv div{background:var(--surface-2);border-radius:9px;padding:7px 10px}
+.kv span{display:block;font-size:11.5px;color:var(--text-2)}
+.kv b{font-variant-numeric:tabular-nums}
+.bt{font-size:13px;background:var(--surface-2);border-radius:9px;padding:9px 11px}
+#editBox{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+#editBox textarea{width:100%;min-height:60px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px;text-transform:uppercase;font:inherit}
+@media (max-width:760px){
+  .hide-m{display:none}
+  td.why{min-width:180px}
+  .reasons{grid-template-columns:1fr}
+  th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>📈 Tín hiệu cổ phiếu</h1><a class="btn" href="paper.html" style="text-decoration:none">🤖 Tài khoản ảo 100 triệu</a>
+    <div class="idx" id="idx"></div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">Đang tải…</span>
+      <button class="btn" id="refresh" title="Làm mới ngay">↻</button></div>
+  </div>
+</header>
+<main>
+  <div class="warn">⚠️ Đây là công cụ <b>tham khảo cá nhân</b>, chấm điểm theo chỉ báo kỹ thuật và vài chỉ số cơ bản. Không phải tư vấn đầu tư, không dự đoán chắc chắn được giá. Luôn tự kiểm tra và đặt điểm cắt lỗ.</div>
+
+  <div class="controls">
+    <div class="seg" id="lists">
+      <button data-l="VN30" class="on">VN30</button>
+      <button data-l="HNX30">HNX30</button>
+      <button data-l="MY">Danh sách của anh</button>
+    </div>
+    <button class="btn" id="edit">✎ Sửa danh sách</button>
+    <div class="seg" id="filters">
+      <button data-f="all" class="on">Tất cả</button>
+      <button data-f="buy">Mua</button>
+      <button data-f="hold">Theo dõi</button>
+      <button data-f="sell">Bán</button>
+    </div>
+    <input id="q" placeholder="Tìm mã…" autocomplete="off">
+  </div>
+
+  <div id="editBox">
+    <div style="font-size:13px;margin-bottom:6px">Nhập các mã cần theo dõi, cách nhau bằng dấu phẩy hoặc khoảng trắng (sàn nào cũng được):</div>
+    <textarea id="myList" placeholder="FPT, HPG, MWG, VCB, DGC…"></textarea>
+    <div style="margin-top:8px;display:flex;gap:8px"><button class="btn" id="saveList">Lưu và xem</button><button class="btn" id="cancelList">Đóng</button></div>
+  </div>
+
+  <div class="summary" id="summary"></div>
+  <div class="market" id="market"></div>
+
+  <table>
+    <thead><tr>
+      <th data-s="sym">Mã</th>
+      <th data-s="price" class="num">Giá</th>
+      <th data-s="chg" class="num">+/- %</th>
+      <th data-s="score" class="num">Điểm</th>
+      <th data-s="score">Gợi ý</th>
+      <th class="why">Lý do chính</th>
+      <th data-s="rsi" class="num hide-m">RSI</th>
+      <th data-s="volr" class="num hide-m">KL/TB20</th>
+      <th data-s="pe" class="num hide-m">P/E</th>
+      <th data-s="stop" class="num hide-m">Cắt lỗ TK</th>
+    </tr></thead>
+    <tbody id="rows"><tr><td colspan="10" class="muted">Đang tải dữ liệu…</td></tr></tbody>
+  </table>
+
+  <div class="foot">
+    <div id="btAll"></div>
+    <details>
+      <summary>Cách chấm điểm (bấm để xem)</summary>
+      <ul>
+        <li><b>Xu hướng</b> (tối đa ±25): giá so với MA20, MA20 so với MA50, MA50 so với MA200.</li>
+        <li><b>MACD</b> (±15): histogram dương và tăng là tốt nhất; âm và giảm là xấu nhất.</li>
+        <li><b>RSI 14</b> (±12): 45–65 là động lượng khỏe; trên 75 là quá mua (dễ điều chỉnh); dưới 30 là quá bán (có thể hồi).</li>
+        <li><b>Khối lượng</b> (±15): khối lượng ước cả phiên &gt; 1,5 lần trung bình 20 phiên, đi cùng giá tăng là tiền vào, đi cùng giá giảm là bán mạnh.</li>
+        <li><b>Sức mạnh so với VN30</b> (±10): tăng/giảm hơn chỉ số trong 20 phiên.</li>
+        <li><b>Vượt đỉnh/thủng đáy 20 phiên</b> (±10).</li>
+        <li><b>Thị trường chung</b> (±5): VN30 trên hay dưới MA50.</li>
+        <li><b>Cơ bản</b> (±10): P/E thấp và ROE cao là cộng; P/E rất cao hoặc lỗ là trừ.</li>
+        <li><b>Khối ngoại</b> (±5): mua/bán ròng đáng kể trong phiên.</li>
+      </ul>
+      <p>Điểm từ 35 trở lên: <b>Mua mạnh</b>; 15 đến 34: <b>Mua</b>; −14 đến 14: <b>Theo dõi</b>; −34 đến −15: <b>Bán bớt</b>; từ −35 trở xuống: <b>Bán</b>.
+      Giá cắt lỗ tham khảo = giá hiện tại trừ 2 lần ATR14 (biên dao động trung bình 14 phiên).</p>
+      <p>Phần "Kiểm chứng 1 năm" chạy lại phần điểm kỹ thuật cho từng ngày trong quá khứ, rồi xem giá 10 phiên sau đó. Kết quả quá khứ không đảm bảo cho tương lai.</p>
+      <p>Nguồn: lịch sử giá đã điều chỉnh từ VNDirect, giá trong phiên và khối ngoại từ VPS, P/E, P/B, ROE từ VNDirect. Giá tính bằng nghìn đồng. Trong giờ giao dịch trang tự cập nhật mỗi 15 giây.</p>
+    </details>
+  </div>
+</main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script src="engine.js"></script>
+<script>
+"use strict";
+const E = Engine, {API, FALLBACK, IDX_NAME, vnNow, session, sma} = E;
+const getJSON = E.getJSON, pool = E.pool;
+const S = {
+  list: localStorage.getItem("th_list") || "VN30",
+  my: JSON.parse(localStorage.getItem("th_my") || "[]"),
+  filter: "all", sort: "score", dir: -1, q: "",
+  syms: [], hist: {}, live: {}, ratios: {}, bench: null, rows: [], bt: {},
+  lastLive: null, timer: null,
+};
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const fmt = (x, d = 2) => x == null || isNaN(x) ? "–" : x.toLocaleString("vi-VN", {minimumFractionDigits: d, maximumFractionDigits: d});
+const pct = (x, d = 1) => x == null || isNaN(x) ? "–" : (x > 0 ? "+" : "") + fmt(x, d) + "%";
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ---------- data ---------- */
+async function loadList() {
+  if (S.list === "MY") return S.my.length ? S.my : FALLBACK.VN30;
+  try { const l = await getJSON(API.list(S.list)); if (Array.isArray(l) && l.length) return l; } catch (e) {}
+  return FALLBACK[S.list] || FALLBACK.VN30;
+}
+const loadHist = E.fetchHist;
+async function loadLive() {
+  const out = await E.fetchLive(S.syms);
+  if (Object.keys(out).length) { S.live = out; S.lastLive = new Date(); }
+  try {
+    const ix = await getJSON(API.index(), 10000);
+    $("idx").innerHTML = ix.map(x => {
+      const [ch, cp] = (x.ot || "").split("|"), v = parseFloat(ch);
+      const cls = v > 0 ? "up" : v < 0 ? "down" : "ref";
+      return `<span>${IDX_NAME[x.mc] || x.mc} <b class="${cls}">${fmt(x.cIndex)}</b> <span class="${cls}">${v > 0 ? "+" : ""}${fmt(v)} (${cp || ""})</span></span>`;
+    }).join("");
+  } catch (e) {}
+}
+async function loadRatios() { S.ratios = await E.fetchRatios(S.syms); }
+function compute() {
+  S.rows = S.syms.map(sym => E.scoreRow(sym, S.hist[sym], S.live[sym], S.ratios[sym], S.bench, S.bt));
+}
+
+/* ---------- render ---------- */
+function render() {
+  const ok = S.rows.filter(r => !r.err);
+  const cnt = {buy: 0, hold: 0, sell: 0}; ok.forEach(r => cnt[r.lab.k]++);
+  const breadthUp = ok.filter(r => r.chg > 0).length;
+  const best = [...ok].sort((a, z) => z.score - a.score)[0], worst = [...ok].sort((a, z) => a.score - z.score)[0];
+  $("summary").innerHTML = `
+    <div class="tile"><div class="k">Gợi ý Mua</div><div class="v" style="color:var(--buy)">▲ ${cnt.buy}</div><div class="s">trên ${ok.length} mã</div></div>
+    <div class="tile"><div class="k">Theo dõi</div><div class="v" style="color:var(--hold)">● ${cnt.hold}</div><div class="s">chưa rõ xu hướng</div></div>
+    <div class="tile"><div class="k">Gợi ý Bán</div><div class="v" style="color:var(--sell)">▼ ${cnt.sell}</div><div class="s">nên giảm tỷ trọng</div></div>
+    <div class="tile"><div class="k">Điểm cao nhất</div><div class="v">${best ? best.sym : "–"}</div><div class="s">${best ? best.score + " điểm, " + best.lab.t : ""}</div></div>
+    <div class="tile"><div class="k">Điểm thấp nhất</div><div class="v">${worst ? worst.sym : "–"}</div><div class="s">${worst ? worst.score + " điểm, " + worst.lab.t : ""}</div></div>
+    <div class="tile"><div class="k">Số mã tăng giá</div><div class="v">${breadthUp}/${ok.length}</div><div class="s">trong danh sách</div></div>`;
+  // thị trường chung
+  if (S.bench) {
+    const i = S.bench.c.length - 1, c = S.bench.c[i], m = S.bench.ma50[i];
+    const r20 = (c / S.bench.c[i - 20] - 1) * 100;
+    $("market").innerHTML = `<b>Thị trường chung:</b> VN30 ${c > m ? '<span class="up">đang trên MA50, xu hướng tốt</span>' : '<span class="down">đang dưới MA50, nên thận trọng, ưu tiên giữ tiền</span>'}; 20 phiên qua ${pct(r20)}.
+      ${cnt.sell > cnt.buy * 2 ? " Phần lớn mã đang yếu: không nên mua đuổi." : ""}`;
+  }
+  let rows = ok.filter(r => (S.filter === "all" || r.lab.k === S.filter) && (!S.q || r.sym.includes(S.q)));
+  const k = S.sort; rows.sort((a, z) => k === "sym" ? a.sym.localeCompare(z.sym) * -S.dir : ((z[k] ?? -1e9) - (a[k] ?? -1e9)) * -S.dir);
+  const bad = S.rows.filter(r => r.err).map(r => r.sym);
+  $("rows").innerHTML = rows.map(r => {
+    const cls = priceCls(r), w = Math.abs(r.score) / 100 * 50;
+    const bar = r.score >= 0 ? `<i style="left:50%;width:${w}%;background:var(--buy)"></i>` : `<i style="right:50%;width:${w}%;background:var(--sell)"></i>`;
+    return `<tr data-s="${r.sym}">
+      <td class="sym">${r.sym}</td>
+      <td class="num ${cls}">${fmt(r.price)}</td>
+      <td class="num ${cls}">${pct(r.chg, 2)}</td>
+      <td class="num"><div class="score"><b>${r.score > 0 ? "+" : ""}${r.score}</b><div class="bar">${bar}</div></div></td>
+      <td><span class="tag ${r.lab.k}">${r.lab.i} ${r.lab.t}</span></td>
+      <td class="why">${r.reasons.slice(0, 3).map(x => `<span class="${x[0] > 0 ? "up" : "down"}">${x[0] > 0 ? "+" : "−"}</span> ${esc(x[1])}`).join(" · ")}</td>
+      <td class="num hide-m">${r.rsi != null ? r.rsi.toFixed(0) : "–"}</td>
+      <td class="num hide-m">${r.volr != null ? r.volr.toFixed(1) + "×" : "–"}</td>
+      <td class="num hide-m">${r.pe != null && r.pe > 0 ? r.pe.toFixed(1) : r.pe != null ? "lỗ" : "–"}</td>
+      <td class="num hide-m">${fmt(r.stop)}</td></tr>`;
+  }).join("") || `<tr><td colspan="10" class="muted">Không có mã nào khớp bộ lọc.</td></tr>`;
+  if (bad.length) $("rows").insertAdjacentHTML("beforeend", `<tr><td colspan="10" class="muted">Không lấy được dữ liệu: ${bad.join(", ")}</td></tr>`);
+  // kiểm chứng tổng
+  let n = 0, win = 0, sum = 0, base = 0, bn = 0, sn = 0, swin = 0;
+  ok.forEach(r => { const t = S.bt[r.sym]; if (!t) return; n += t.n; win += t.win; sum += (t.avg || 0) * t.n; if (t.base != null) { base += t.base; bn++; } sn += t.sn; swin += t.swin; });
+  $("btAll").innerHTML = n ? `<b>Kiểm chứng 1 năm (phần kỹ thuật, ${ok.length} mã):</b> trong ${n} lần điểm ≥ 15 ("Mua"), giá 10 phiên sau tăng ${(win / n * 100).toFixed(0)}% số lần, lãi trung bình ${pct(sum / n)}; mua bất kỳ ngày nào thì trung bình ${pct(base / bn)}.
+    Với ${sn} lần điểm ≤ −15 ("Bán"), giá 10 phiên sau giảm ${sn ? (swin / sn * 100).toFixed(0) : 0}% số lần.` : "";
+}
+function priceCls(r) {
+  if (r.ceil && r.price >= r.ceil) return "ceil up";
+  if (r.floor && r.price <= r.floor) return "down";
+  return r.chg > 0.001 ? "up" : r.chg < -0.001 ? "down" : "ref";
+}
+function setStatus() {
+  const ses = session();
+  $("dot").className = "dot" + (ses.open ? " live" : "");
+  const t = S.lastLive ? S.lastLive.toLocaleTimeString("vi-VN", {hour: "2-digit", minute: "2-digit", second: "2-digit"}) : "–";
+  $("stat").textContent = ses.open ? `Đang giao dịch · cập nhật ${t}` : `${ses.label} · dữ liệu lúc ${t}`;
+}
+
+/* ---------- detail ---------- */
+function openDetail(sym) {
+  const r = S.rows.find(x => x.sym === sym); if (!r) return;
+  const t = S.bt[sym] || {};
+  const cls = priceCls(r);
+  $("dlgBody").innerHTML = `
+    <div class="dh"><span class="big">${sym}</span>
+      <span class="big ${cls}">${fmt(r.price)}</span><span class="${cls}">${pct(r.chg, 2)}</span>
+      <span class="tag ${r.lab.k}">${r.lab.i} ${r.lab.t} · ${r.score > 0 ? "+" : ""}${r.score} điểm</span>
+      <button class="btn" style="margin-left:auto" onclick="$('dlg').close()">Đóng ✕</button></div>
+    <div class="db">
+      <div>
+        <div class="legend"><span><i style="background:var(--ink-series)"></i>Giá đóng cửa</span><span><i style="background:var(--series-1)"></i>MA20</span><span><i style="background:var(--series-2)"></i>MA50</span><span class="muted">6 tháng gần nhất, nghìn đồng</span></div>
+        <div class="chartbox" id="cbox"></div>
+        <div class="chartbox" id="vbox"></div>
+      </div>
+      <div class="reasons">${r.reasons.map(x => `<div><span class="pts ${x[0] > 0 ? "up" : "down"}">${x[0] > 0 ? "+" : ""}${x[0]}</span><span>${esc(x[1])}</span></div>`).join("")}</div>
+      <div class="kv">
+        <div><span>Cắt lỗ tham khảo (−2 ATR)</span><b>${fmt(r.stop)}</b></div>
+        <div><span>Biên dao động TB (ATR14)</span><b>${fmt(r.atr)} (${r.atr ? (r.atr / r.price * 100).toFixed(1) : "–"}%)</b></div>
+        <div><span>RSI 14</span><b>${r.rsi != null ? r.rsi.toFixed(1) : "–"}</b></div>
+        <div><span>KL so với TB 20 phiên</span><b>${r.volr != null ? r.volr.toFixed(2) + "×" : "–"}</b></div>
+        <div><span>P/E · P/B</span><b>${r.pe != null ? r.pe.toFixed(1) : "–"} · ${r.pb != null ? r.pb.toFixed(2) : "–"}</b></div>
+        <div><span>ROE</span><b>${r.roe != null ? (r.roe * 100).toFixed(1) + "%" : "–"}</b></div>
+        <div><span>Vốn hoá</span><b>${r.cap ? fmt(r.cap / 1e12, 1) + " nghìn tỷ" : "–"}</b></div>
+        <div><span>Khối ngoại ròng hôm nay</span><b class="${r.fnet > 0 ? "up" : r.fnet < 0 ? "down" : ""}">${r.fnet != null ? fmt(r.fnet, 0) + " cp" : "–"}</b></div>
+        <div><span>Trần · TC · Sàn</span><b><span class="up">${fmt(r.ceil)}</span> · <span class="ref">${fmt(r.ref)}</span> · <span class="down">${fmt(r.floor)}</span></b></div>
+      </div>
+      <div class="bt">${t.n ? `<b>Kiểm chứng 1 năm với ${sym}:</b> có ${t.n} ngày điểm kỹ thuật ≥ 15; 10 phiên sau giá tăng ${(t.win / t.n * 100).toFixed(0)}% số lần, trung bình ${pct(t.avg)} (mua bất kỳ ngày nào: ${pct(t.base)}). ${t.sn ? `Có ${t.sn} ngày điểm ≤ −15; 10 phiên sau giá giảm ${(t.swin / t.sn * 100).toFixed(0)}% số lần.` : ""}` : `Chưa có đủ tín hiệu Mua trong 1 năm qua để kiểm chứng ${sym}.`}
+        <div class="muted" style="margin-top:4px">Đây là thống kê quá khứ, không bảo đảm cho lần sau.</div></div>
+    </div>`;
+  $("dlg").showModal();
+  drawChart(r);
+}
+function drawChart(r) {
+  const N = 125, b = r.b, s = Math.max(0, b.c.length - N);
+  const c = b.c.slice(s), m20 = r.I.ma20.slice(s), m50 = r.I.ma50.slice(s), v = b.v.slice(s), t = b.t.slice(s);
+  const box = $("cbox"), W = box.clientWidth || 860, H = 240, P = {l: 8, r: 56, t: 10, b: 20};
+  const vals = [...c, ...m20, ...m50].filter(x => x != null), lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .06;
+  const y0 = lo - pad, y1 = hi + pad;
+  const X = i => P.l + i * (W - P.l - P.r) / (c.length - 1), Y = val => P.t + (1 - (val - y0) / (y1 - y0)) * (H - P.t - P.b);
+  const path = a => a.map((val, i) => val == null ? null : `${X(i).toFixed(1)},${Y(val).toFixed(1)}`).reduce((acc, p) => acc + (p ? (acc && !acc.endsWith("M") ? "L" : "") + p : (acc ? "M" : "")), "M").replace(/M+$/, "").replace(/^M?/, "M").replace(/ML/g, "M");
+  const ticks = 4, grid = Array.from({length: ticks + 1}, (_, k) => y0 + (y1 - y0) * k / ticks);
+  const months = []; t.forEach((d, i) => { if (i && d.slice(5, 7) !== t[i - 1].slice(5, 7)) months.push(i); });
+  const last = c.length - 1;
+  const lbl = (val, col, txt) => val == null ? "" : `<text x="${W - P.r + 6}" y="${Y(val) + 4}" font-size="11" fill="var(--text-2)"><tspan fill="${col}">■</tspan> ${txt}</text>`;
+  // tránh chồng nhãn cuối
+  const ends = [[c[last], "var(--ink-series)", fmt(c[last])], [m20[last], "var(--series-1)", "MA20"], [m50[last], "var(--series-2)", "MA50"]].filter(x => x[0] != null).sort((a, z) => z[0] - a[0]);
+  let prevY = -99; const endLbl = ends.map(e => { let yy = Math.max(Y(e[0]) + 4, prevY + 13); prevY = yy; return `<text x="${W - P.r + 6}" y="${yy}" font-size="11" fill="var(--text-2)"><tspan fill="${e[1]}">■</tspan> ${e[2]}</text>`; }).join("");
+  box.innerHTML = `<svg width="${W}" height="${H}" style="display:block">
+    ${grid.map(g => `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(g)}" y2="${Y(g)}" stroke="var(--grid)"/>`).join("")}
+    ${months.map(i => `<text x="${X(i)}" y="${H - 5}" font-size="11" fill="var(--text-3)" text-anchor="middle">T${+t[i].slice(5, 7)}</text>`).join("")}
+    ${r.stop ? `<line x1="${P.l}" x2="${W - P.r}" y1="${Y(Math.max(r.stop, y0))}" y2="${Y(Math.max(r.stop, y0))}" stroke="var(--sell)" stroke-dasharray="4 4" opacity=".7"/><text x="${P.l + 4}" y="${Y(Math.max(r.stop, y0)) - 4}" font-size="11" fill="var(--sell)">Cắt lỗ TK ${fmt(r.stop)}</text>` : ""}
+    <path d="${path(m50)}" fill="none" stroke="var(--series-2)" stroke-width="2"/>
+    <path d="${path(m20)}" fill="none" stroke="var(--series-1)" stroke-width="2"/>
+    <path d="${path(c)}" fill="none" stroke="var(--ink-series)" stroke-width="2"/>
+    ${endLbl}
+    <line id="xh" y1="${P.t}" y2="${H - P.b}" stroke="var(--text-3)" visibility="hidden"/>
+    <circle id="xd" r="4" fill="var(--ink-series)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>
+    <rect x="${P.l}" y="0" width="${W - P.l - P.r}" height="${H}" fill="transparent" id="hit"/>
+  </svg><div class="tip" id="tip"></div>`;
+  // khối lượng (biểu đồ riêng, không dùng trục kép)
+  const vb = $("vbox"), VH = 70, vmax = Math.max(...v), bw = Math.max(1, (W - P.l - P.r) / c.length - 2);
+  vb.innerHTML = `<svg width="${W}" height="${VH}" style="display:block">
+    ${v.map((x, i) => { const h = x / vmax * (VH - 16); const up = i === 0 || c[i] >= c[i - 1]; return `<rect x="${X(i) - bw / 2}" y="${VH - 4 - h}" width="${bw}" height="${h}" rx="1" fill="${up ? "var(--up)" : "var(--down)"}" opacity=".55"/>`; }).join("")}
+    <text x="${W - P.r + 6}" y="14" font-size="11" fill="var(--text-3)">KL</text></svg>`;
+  const hit = box.querySelector("#hit"), tip = $("tip"), xh = box.querySelector("#xh"), xd = box.querySelector("#xd");
+  const move = e => {
+    const rect = hit.getBoundingClientRect(), x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+    const i = Math.max(0, Math.min(last, Math.round(x / (W - P.l - P.r) * (c.length - 1))));
+    xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
+    xd.setAttribute("cx", X(i)); xd.setAttribute("cy", Y(c[i])); xd.setAttribute("visibility", "visible");
+    const d = t[i].split("-");
+    tip.innerHTML = `<b>${d[2]}/${d[1]}/${d[0]}</b><br>Giá ${fmt(c[i])}<br><span style="color:var(--series-1)">■</span> MA20 ${fmt(m20[i])}<br><span style="color:var(--series-2)">■</span> MA50 ${fmt(m50[i])}<br>KL ${fmt(v[i] / 1e6, 2)} tr`;
+    tip.style.display = "block";
+    const tx = X(i) + 12 + 130 > W ? X(i) - 142 : X(i) + 12; tip.style.left = tx + "px"; tip.style.top = "8px";
+  };
+  const hide = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); };
+  hit.addEventListener("mousemove", move); hit.addEventListener("touchmove", move, {passive: true}); hit.addEventListener("mouseleave", hide);
+}
+
+/* ---------- main flow ---------- */
+async function loadAll() {
+  $("stat").textContent = "Đang tải danh sách…";
+  S.syms = [...new Set((await loadList()).map(s => s.trim().toUpperCase()).filter(Boolean))];
+  S.hist = {}; S.bt = {};
+  let done = 0;
+  const [benchB] = await Promise.all([
+    loadHist("VN30").catch(() => null),
+    pool(S.syms, 6, async s => { S.hist[s] = await loadHist(s); $("stat").textContent = `Đang tải lịch sử giá ${++done}/${S.syms.length}…`; }),
+    loadRatios(),
+    loadLive(),
+  ]);
+  S.bench = E.buildBench(benchB);
+  compute(); render(); setStatus();
+}
+async function tick() {
+  const ses = session();
+  if (ses.open) { await loadLive(); compute(); render(); }
+  setStatus();
+}
+function schedule() { clearInterval(S.timer); S.timer = setInterval(tick, 15000); }
+
+document.querySelectorAll("#lists button").forEach(b => {
+  if (b.dataset.l === S.list) { document.querySelectorAll("#lists button").forEach(x => x.classList.remove("on")); b.classList.add("on"); }
+  b.onclick = () => {
+    if (b.dataset.l === "MY" && !S.my.length) { openEdit(); return; }
+    document.querySelectorAll("#lists button").forEach(x => x.classList.toggle("on", x === b));
+    S.list = b.dataset.l; localStorage.setItem("th_list", S.list); loadAll();
+  };
+});
+document.querySelectorAll("#filters button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#filters button").forEach(x => x.classList.toggle("on", x === b)); S.filter = b.dataset.f; render();
+});
+document.querySelectorAll("th[data-s]").forEach(th => th.onclick = () => { const k = th.dataset.s; S.dir = S.sort === k ? -S.dir : -1; S.sort = k; render(); });
+$("q").oninput = e => { S.q = e.target.value.trim().toUpperCase(); render(); };
+$("rows").onclick = e => { const tr = e.target.closest("tr[data-s]"); if (tr) openDetail(tr.dataset.s); };
+$("refresh").onclick = () => loadAll();
+function openEdit() { $("editBox").style.display = "block"; $("myList").value = S.my.join(", "); $("myList").focus(); }
+$("edit").onclick = openEdit;
+$("cancelList").onclick = () => $("editBox").style.display = "none";
+$("saveList").onclick = () => {
+  S.my = [...new Set($("myList").value.toUpperCase().split(/[^A-Z0-9]+/).filter(s => s.length >= 3 && s.length <= 6))];
+  localStorage.setItem("th_my", JSON.stringify(S.my)); $("editBox").style.display = "none";
+  S.list = "MY"; localStorage.setItem("th_list", "MY");
+  document.querySelectorAll("#lists button").forEach(x => x.classList.toggle("on", x.dataset.l === "MY")); loadAll();
+};
+// Sau giờ đóng cửa tải lại lịch sử 1 lần để có nến chuẩn
+setInterval(() => { const n = vnNow(); if (n.dow > 0 && n.dow < 6 && n.min === 15 * 60 + 20) loadAll(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+loadAll().then(schedule).catch(e => { $("stat").textContent = "Lỗi tải dữ liệu: " + e.message; });
+</script>
+</body>
+</html>
