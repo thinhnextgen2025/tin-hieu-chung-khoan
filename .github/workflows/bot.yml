@@ -25,7 +25,7 @@ jobs:
         with: { node-version: 22 }
       - name: Kiểm tra bộ tín hiệu
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
-        run: node scripts/check.js
+        run: node scripts/check.js && node scripts/experiment.js
       - name: Chạy bot
         run: |
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.test }}" = "true" ]; then node bot.js --force --dry; else node bot.js; fi
