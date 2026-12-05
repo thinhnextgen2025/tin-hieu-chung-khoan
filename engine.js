@@ -170,7 +170,7 @@ function mergeLive(h, L) {
     const bar = {o: +L.openPrice || L.lastPrice, h: +L.highPrice || L.lastPrice, l: +L.lowPrice || L.lastPrice, c: L.lastPrice, v: (L.lot || 0) * 10};
     const last = b.t.length - 1;
     if (b.t[last] === n.date) { for (const k of "ohlcv") b[k][last] = bar[k]; }
-    else if (b.t[last] < n.date && Math.abs(L.r - b.c[last]) / b.c[last] < 0.02) { b.t.push(n.date); for (const k of "ohlcv") b[k].push(bar[k]); }
+    else if (b.t[last] < n.date && Math.abs(L.r - b.c[last]) / b.c[last] < 0.02 && !(L.lastPrice === b.c[last] && bar.v === b.v[last])) { /* bỏ qua khi VPS vẫn là số phiên trước (ngày lễ) */ b.t.push(n.date); for (const k of "ohlcv") b[k].push(bar[k]); }
   }
   b.isToday = b.t[b.t.length - 1] === n.date && !!(ses.open || ses.pause);
   return b;
