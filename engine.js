@@ -1,4 +1,5 @@
 /* Bộ tính tín hiệu dùng chung cho web (trình duyệt) và bot giao dịch ảo (Node) */
+(function () {
 "use strict";
 const API = {
   hist: (s, from, to) => `https://dchart-api.vndirect.com.vn/dchart/history?resolution=D&symbol=${s}&from=${from}&to=${to}`,
@@ -212,3 +213,4 @@ function scoreRow(sym, h, L, f, bench, btCache) {
 const Engine = {API, FALLBACK, IDX_NAME, getJSON, pool, vnNow, session, sma, ema, rsi, macd, atr, indicators, techScore, label, backtest,
   parseHist, fetchHist, fetchLive, fetchRatios, mergeLive, buildBench, scoreRow};
 if (typeof module !== "undefined" && module.exports) module.exports = Engine; else globalThis.Engine = Engine;
+})();
