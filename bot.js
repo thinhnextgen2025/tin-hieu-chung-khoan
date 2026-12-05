@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const E = require("./engine.js");
 
-const FILE = path.join(__dirname, "data", "paper.json");
+const FILE = process.env.PAPER_FILE || path.join(__dirname, "data", "paper.json");
 const FORCE = process.argv.includes("--force");
 const DRY = process.argv.includes("--dry");
 
