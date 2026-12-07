@@ -1,0 +1,299 @@
+{
+ "rules": {
+  "startCash": 100000000,
+  "universe": "VN30",
+  "buyFee": 0.0015,
+  "sellFee": 0.0015,
+  "sellTax": 0.001,
+  "slippage": 0.001,
+  "lot": 100,
+  "settleDays": 2,
+  "buyScore": 30,
+  "sellScore": -15,
+  "maxPos": 5,
+  "maxPosWeak": 3,
+  "posWeight": 0.2,
+  "stopAtr": 2,
+  "trailAtr": 2.5,
+  "maxChgToBuy": 5,
+  "tradeFrom": 555,
+  "tradeTo": 870
+ },
+ "cash": 82155473.30000001,
+ "created": "2026-12-07T02:53:49.152Z",
+ "positions": {
+  "SAB": {
+   "qty": 400,
+   "avgCost": 44611.31674999999,
+   "buys": [
+    {
+     "date": "2026-12-07",
+     "qty": 400
+    }
+   ],
+   "entryDate": "2026-12-07",
+   "entryPrice": 44544,
+   "entryScore": 40,
+   "stop": 43.13,
+   "peak": 44.5,
+   "last": 44.5,
+   "lastScore": 40
+  }
+ },
+ "trades": [
+  {
+   "time": "2026-12-07T02:53:49.153Z",
+   "date": "2026-12-07",
+   "sym": "SAB",
+   "side": "MUA",
+   "qty": 400,
+   "price": 44544,
+   "fee": 26727,
+   "tax": 0,
+   "value": 17817800,
+   "pnl": null,
+   "score": 40,
+   "reason": "40 điểm: MACD dương và đang mạnh lên; Mạnh hơn VN30 9.3% trong 20 phiên; Giá trên MA20"
+  }
+ ],
+ "intraday": [
+  {
+   "time": "2026-12-07T02:53:49.153Z",
+   "date": "2026-12-07",
+   "equity": 99955473,
+   "vnindex": 1650.42
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-07",
+   "equity": 99955473,
+   "vnindex": 1650.42,
+   "cash": 82155473
+  }
+ ],
+ "baseVnindex": 1650.42,
+ "startDate": "2026-12-07",
+ "cooldown": {},
+ "signals": [
+  {
+   "sym": "SAB",
+   "score": 40,
+   "lab": "Mua mạnh",
+   "price": 44.5,
+   "chg": 1.14
+  },
+  {
+   "sym": "STB",
+   "score": 29,
+   "lab": "Mua",
+   "price": 71.7,
+   "chg": 1.27
+  },
+  {
+   "sym": "VNM",
+   "score": 29,
+   "lab": "Mua",
+   "price": 54.8,
+   "chg": 0.55
+  },
+  {
+   "sym": "SSB",
+   "score": 27,
+   "lab": "Mua",
+   "price": 15.35,
+   "chg": -0.65
+  },
+  {
+   "sym": "GVR",
+   "score": 24,
+   "lab": "Mua",
+   "price": 28.7,
+   "chg": 1.23
+  },
+  {
+   "sym": "GAS",
+   "score": 19,
+   "lab": "Mua",
+   "price": 72.3,
+   "chg": 0.42
+  },
+  {
+   "sym": "VPL",
+   "score": 12,
+   "lab": "Theo dõi",
+   "price": 95.3,
+   "chg": 0
+  },
+  {
+   "sym": "TCB",
+   "score": 11,
+   "lab": "Theo dõi",
+   "price": 21.05,
+   "chg": -1.64
+  },
+  {
+   "sym": "FPT",
+   "score": 7,
+   "lab": "Theo dõi",
+   "price": 46.95,
+   "chg": 0.32
+  },
+  {
+   "sym": "VCB",
+   "score": 6,
+   "lab": "Theo dõi",
+   "price": 50.1,
+   "chg": 0.6
+  },
+  {
+   "sym": "ACB",
+   "score": 3,
+   "lab": "Theo dõi",
+   "price": 19.95,
+   "chg": -0.75
+  },
+  {
+   "sym": "VIC",
+   "score": 1,
+   "lab": "Theo dõi",
+   "price": 233.8,
+   "chg": -0.93
+  },
+  {
+   "sym": "CTG",
+   "score": -1,
+   "lab": "Theo dõi",
+   "price": 30.05,
+   "chg": -0.17
+  },
+  {
+   "sym": "VPB",
+   "score": -1,
+   "lab": "Theo dõi",
+   "price": 20.15,
+   "chg": -0.98
+  },
+  {
+   "sym": "BID",
+   "score": -9,
+   "lab": "Theo dõi",
+   "price": 29.8,
+   "chg": -0.33
+  },
+  {
+   "sym": "HDB",
+   "score": -9,
+   "lab": "Theo dõi",
+   "price": 20.75,
+   "chg": -1.66
+  },
+  {
+   "sym": "MBB",
+   "score": -9,
+   "lab": "Theo dõi",
+   "price": 18.35,
+   "chg": -0.81
+  },
+  {
+   "sym": "TCX",
+   "score": -14,
+   "lab": "Theo dõi",
+   "price": 27.1,
+   "chg": -0.73
+  },
+  {
+   "sym": "BSR",
+   "score": -19,
+   "lab": "Bán bớt",
+   "price": 23.5,
+   "chg": 0
+  },
+  {
+   "sym": "LPB",
+   "score": -19,
+   "lab": "Bán bớt",
+   "price": 33.5,
+   "chg": 0
+  },
+  {
+   "sym": "MCH",
+   "score": -19,
+   "lab": "Bán bớt",
+   "price": 129.3,
+   "chg": -2.78
+  },
+  {
+   "sym": "VJC",
+   "score": -21,
+   "lab": "Bán bớt",
+   "price": 131.1,
+   "chg": -0.83
+  },
+  {
+   "sym": "VRE",
+   "score": -23,
+   "lab": "Bán bớt",
+   "price": 23.25,
+   "chg": -1.06
+  },
+  {
+   "sym": "HPG",
+   "score": -29,
+   "lab": "Bán bớt",
+   "price": 20,
+   "chg": 0
+  },
+  {
+   "sym": "MWG",
+   "score": -29,
+   "lab": "Bán bớt",
+   "price": 69,
+   "chg": -0.14
+  },
+  {
+   "sym": "SHB",
+   "score": -29,
+   "lab": "Bán bớt",
+   "price": 10.2,
+   "chg": 0
+  },
+  {
+   "sym": "VIB",
+   "score": -29,
+   "lab": "Bán bớt",
+   "price": 13.05,
+   "chg": -0.38
+  },
+  {
+   "sym": "MSN",
+   "score": -39,
+   "lab": "Bán",
+   "price": 67.2,
+   "chg": -0.59
+  },
+  {
+   "sym": "SSI",
+   "score": -44,
+   "lab": "Bán",
+   "price": 18.7,
+   "chg": -0.53
+  },
+  {
+   "sym": "VHM",
+   "score": -62,
+   "lab": "Bán",
+   "price": 53.2,
+   "chg": -3.27
+  }
+ ],
+ "log": [
+  {
+   "time": "2026-12-07T02:53:49.153Z",
+   "msg": "MUA 400 SAB giá 44.544 (40 điểm)"
+  }
+ ],
+ "marketOk": false,
+ "lastRun": "2026-12-07T02:53:49.153Z",
+ "equity": 99955473
+}
