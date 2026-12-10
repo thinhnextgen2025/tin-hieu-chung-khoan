@@ -53,7 +53,7 @@
    "entryScore": 44,
    "stop": 68.58,
    "peak": 73.3,
-   "last": 70.9,
+   "last": 71.1,
    "lastScore": 19
   },
   "TCB": {
@@ -124,6 +124,12 @@
    "date": "2026-12-10",
    "equity": 99055960,
    "vnindex": 1665.12
+  },
+  {
+   "time": "2026-12-10T05:25:56.485Z",
+   "date": "2026-12-10",
+   "equity": 99095960,
+   "vnindex": 1664.24
   }
  ],
  "daily": [
@@ -147,8 +153,8 @@
   },
   {
    "date": "2026-12-10",
-   "equity": 99055960,
-   "vnindex": 1665.12,
+   "equity": 99095960,
+   "vnindex": 1664.24,
    "cash": 48285960
   }
  ],
@@ -160,8 +166,8 @@
    "sym": "VIC",
    "score": 47,
    "lab": "Mua mạnh",
-   "price": 244.9,
-   "chg": -0.04
+   "price": 245,
+   "chg": 0
   },
   {
    "sym": "TCB",
@@ -181,29 +187,22 @@
    "sym": "VPL",
    "score": 27,
    "lab": "Mua",
-   "price": 102,
-   "chg": 0.1
+   "price": 101.9,
+   "chg": 0
   },
   {
    "sym": "GVR",
    "score": 24,
    "lab": "Mua",
-   "price": 29.4,
-   "chg": 0.34
-  },
-  {
-   "sym": "FPT",
-   "score": 19,
-   "lab": "Mua",
-   "price": 47.55,
-   "chg": 0.32
+   "price": 29.3,
+   "chg": 0
   },
   {
    "sym": "STB",
    "score": 19,
    "lab": "Mua",
-   "price": 70.9,
-   "chg": -0.84
+   "price": 71.1,
+   "chg": -0.56
   },
   {
    "sym": "VNM",
@@ -220,39 +219,39 @@
    "chg": -0.9
   },
   {
-   "sym": "ACB",
+   "sym": "FPT",
    "score": 9,
    "lab": "Theo dõi",
-   "price": 20,
-   "chg": 0
+   "price": 47.3,
+   "chg": -0.21
   },
   {
-   "sym": "GAS",
-   "score": 9,
+   "sym": "HDB",
+   "score": 6,
    "lab": "Theo dõi",
-   "price": 71.2,
-   "chg": 0.14
+   "price": 20.5,
+   "chg": 0.49
   },
   {
    "sym": "MWG",
    "score": 3,
    "lab": "Theo dõi",
-   "price": 70.3,
-   "chg": -0.71
+   "price": 70.2,
+   "chg": -0.85
+  },
+  {
+   "sym": "SSB",
+   "score": -1,
+   "lab": "Theo dõi",
+   "price": 14.85,
+   "chg": -0.34
   },
   {
    "sym": "VPB",
    "score": -1,
    "lab": "Theo dõi",
-   "price": 20.05,
-   "chg": -0.74
-  },
-  {
-   "sym": "HDB",
-   "score": -6,
-   "lab": "Theo dõi",
-   "price": 20.6,
-   "chg": 0.98
+   "price": 20,
+   "chg": -0.99
   },
   {
    "sym": "VJC",
@@ -265,8 +264,8 @@
    "sym": "BSR",
    "score": -17,
    "lab": "Bán bớt",
-   "price": 22.1,
-   "chg": 0
+   "price": 21.95,
+   "chg": -0.68
   },
   {
    "sym": "VRE",
@@ -276,11 +275,18 @@
    "chg": -0.85
   },
   {
-   "sym": "BID",
+   "sym": "ACB",
    "score": -19,
    "lab": "Bán bớt",
-   "price": 24.8,
-   "chg": -1.2
+   "price": 19.9,
+   "chg": -0.5
+  },
+  {
+   "sym": "GAS",
+   "score": -19,
+   "lab": "Bán bớt",
+   "price": 71,
+   "chg": -0.14
   },
   {
    "sym": "MBB",
@@ -293,15 +299,15 @@
    "sym": "VCB",
    "score": -19,
    "lab": "Bán bớt",
-   "price": 48.6,
-   "chg": -1.52
+   "price": 48.55,
+   "chg": -1.62
   },
   {
-   "sym": "CTG",
+   "sym": "BID",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 29.8,
-   "chg": -0.33
+   "price": 24.7,
+   "chg": -1.59
   },
   {
    "sym": "HPG",
@@ -314,36 +320,36 @@
    "sym": "LPB",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 33.15,
-   "chg": -2.21
+   "price": 33.2,
+   "chg": -2.06
   },
   {
    "sym": "MSN",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 67.7,
-   "chg": -0.15
+   "price": 67.8,
+   "chg": 0
   },
   {
    "sym": "VIB",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 13,
-   "chg": -0.38
+   "price": 12.95,
+   "chg": -0.77
   },
   {
-   "sym": "SSB",
-   "score": -31,
-   "lab": "Bán bớt",
-   "price": 14.6,
-   "chg": -2.01
+   "sym": "CTG",
+   "score": -39,
+   "lab": "Bán",
+   "price": 29.75,
+   "chg": -0.5
   },
   {
    "sym": "MCH",
    "score": -39,
    "lab": "Bán",
-   "price": 125.5,
-   "chg": -0.79
+   "price": 125,
+   "chg": -1.19
   },
   {
    "sym": "SHB",
@@ -356,8 +362,8 @@
    "sym": "VHM",
    "score": -39,
    "lab": "Bán",
-   "price": 54.4,
-   "chg": -1.09
+   "price": 54.5,
+   "chg": -0.91
   },
   {
    "sym": "SSI",
@@ -382,6 +388,6 @@
   }
  ],
  "marketOk": false,
- "lastRun": "2026-12-10T03:35:30.823Z",
- "equity": 99055960
+ "lastRun": "2026-12-10T05:25:56.485Z",
+ "equity": 99095960
 }
