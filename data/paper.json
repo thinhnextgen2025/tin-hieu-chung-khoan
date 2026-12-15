@@ -36,7 +36,7 @@
    "entryScore": 40,
    "stop": 43.13,
    "peak": 44.5,
-   "last": 43.4,
+   "last": 43.2,
    "lastScore": -1
   },
   "TCB": {
@@ -70,7 +70,7 @@
    "entryScore": 42,
    "stop": 132.05,
    "peak": 139,
-   "last": 138.3,
+   "last": 138.6,
    "lastScore": 47
   }
  },
@@ -153,6 +153,12 @@
    "date": "2026-12-15",
    "equity": 98312369,
    "vnindex": 1656.81
+  },
+  {
+   "time": "2026-12-15T05:20:08.790Z",
+   "date": "2026-12-15",
+   "equity": 98262369,
+   "vnindex": 1653.83
   }
  ],
  "daily": [
@@ -194,8 +200,8 @@
   },
   {
    "date": "2026-12-15",
-   "equity": 98312369,
-   "vnindex": 1656.81,
+   "equity": 98262369,
+   "vnindex": 1653.83,
    "cash": 48312369
   }
  ],
@@ -207,15 +213,15 @@
    "sym": "VJC",
    "score": 47,
    "lab": "Mua mạnh",
-   "price": 138.3,
-   "chg": -0.5
+   "price": 138.6,
+   "chg": -0.29
   },
   {
    "sym": "VPL",
    "score": 32,
    "lab": "Mua",
-   "price": 100.3,
-   "chg": -0.69
+   "price": 99.7,
+   "chg": -1.29
   },
   {
    "sym": "TCB",
@@ -228,29 +234,8 @@
    "sym": "VIC",
    "score": 27,
    "lab": "Mua",
-   "price": 242.4,
-   "chg": -1.06
-  },
-  {
-   "sym": "GAS",
-   "score": 19,
-   "lab": "Mua",
-   "price": 70.9,
-   "chg": 1
-  },
-  {
-   "sym": "MWG",
-   "score": 19,
-   "lab": "Mua",
-   "price": 70.1,
-   "chg": 0
-  },
-  {
-   "sym": "VHM",
-   "score": 19,
-   "lab": "Mua",
-   "price": 58,
-   "chg": 0.35
+   "price": 241.5,
+   "chg": -1.43
   },
   {
    "sym": "VNM",
@@ -263,36 +248,64 @@
    "sym": "FPT",
    "score": 9,
    "lab": "Theo dõi",
-   "price": 47.65,
-   "chg": -0.1
+   "price": 47.45,
+   "chg": -0.52
   },
   {
    "sym": "STB",
    "score": 9,
    "lab": "Theo dõi",
-   "price": 71.5,
-   "chg": 2.14
+   "price": 71.6,
+   "chg": 2.29
+  },
+  {
+   "sym": "VHM",
+   "score": 9,
+   "lab": "Theo dõi",
+   "price": 57.8,
+   "chg": 0
   },
   {
    "sym": "GVR",
    "score": 4,
    "lab": "Theo dõi",
-   "price": 28.25,
-   "chg": -1.57
+   "price": 28.3,
+   "chg": -1.39
+  },
+  {
+   "sym": "ACB",
+   "score": 3,
+   "lab": "Theo dõi",
+   "price": 19.9,
+   "chg": 0.51
+  },
+  {
+   "sym": "GAS",
+   "score": 3,
+   "lab": "Theo dõi",
+   "price": 70.7,
+   "chg": 0.71
+  },
+  {
+   "sym": "MWG",
+   "score": 3,
+   "lab": "Theo dõi",
+   "price": 69.8,
+   "chg": -0.43
   },
   {
    "sym": "SAB",
    "score": -1,
    "lab": "Theo dõi",
-   "price": 43.4,
-   "chg": 0.46
+   "price": 43.2,
+   "chg": 0
   },
   {
    "sym": "VPB",
    "score": -1,
    "lab": "Theo dõi",
-   "price": 20,
-   "chg": 0.25
+   "price": 20.05,
+   "chg": 0.5
   },
   {
    "sym": "TCX",
@@ -300,6 +313,13 @@
    "lab": "Theo dõi",
    "price": 27.15,
    "chg": 0.18
+  },
+  {
+   "sym": "MBB",
+   "score": -9,
+   "lab": "Theo dõi",
+   "price": 18.35,
+   "chg": 0.27
   },
   {
    "sym": "SHB",
@@ -319,85 +339,64 @@
    "sym": "VRE",
    "score": -17,
    "lab": "Bán bớt",
-   "price": 23.35,
-   "chg": -0.64
-  },
-  {
-   "sym": "ACB",
-   "score": -19,
-   "lab": "Bán bớt",
-   "price": 19.85,
-   "chg": 0.25
+   "price": 23.4,
+   "chg": -0.43
   },
   {
    "sym": "BID",
    "score": -19,
    "lab": "Bán bớt",
-   "price": 24.4,
-   "chg": 0.41
+   "price": 24.5,
+   "chg": 0.82
   },
   {
    "sym": "LPB",
    "score": -19,
    "lab": "Bán bớt",
-   "price": 33.45,
-   "chg": -0.15
+   "price": 33.35,
+   "chg": -0.45
   },
   {
-   "sym": "MBB",
-   "score": -19,
+   "sym": "SSB",
+   "score": -21,
    "lab": "Bán bớt",
-   "price": 18.25,
-   "chg": -0.27
-  },
-  {
-   "sym": "CTG",
-   "score": -29,
-   "lab": "Bán bớt",
-   "price": 29.4,
-   "chg": -0.17
+   "price": 14.8,
+   "chg": 0
   },
   {
    "sym": "HPG",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 19.85,
-   "chg": 0.25
-  },
-  {
-   "sym": "MSN",
-   "score": -29,
-   "lab": "Bán bớt",
-   "price": 66.7,
-   "chg": 0.3
+   "price": 19.9,
+   "chg": 0.51
   },
   {
    "sym": "VIB",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 12.8,
-   "chg": -0.39
+   "price": 12.9,
+   "chg": 0.39
   },
   {
-   "sym": "SSB",
-   "score": -31,
-   "lab": "Bán bớt",
-   "price": 14.65,
-   "chg": -1.01
-  },
-  {
-   "sym": "BSR",
-   "score": -37,
+   "sym": "CTG",
+   "score": -39,
    "lab": "Bán",
-   "price": 20.9,
-   "chg": -0.24
+   "price": 29.35,
+   "chg": -0.34
   },
   {
    "sym": "SSI",
    "score": -44,
    "lab": "Bán",
-   "price": 18.25,
-   "chg": 0
+   "price": 18.3,
+   "chg": 0.27
+  },
+  {
+   "sym": "BSR",
+   "score": -47,
+   "lab": "Bán",
+   "price": 20.55,
+   "chg": -1.91
   },
   {
    "sym": "MCH",
@@ -407,11 +406,18 @@
    "chg": 0
   },
   {
+   "sym": "MSN",
+   "score": -49,
+   "lab": "Bán",
+   "price": 66.1,
+   "chg": -0.6
+  },
+  {
    "sym": "VCB",
    "score": -49,
    "lab": "Bán",
-   "price": 47.4,
-   "chg": -0.84
+   "price": 47.25,
+   "chg": -1.15
   }
  ],
  "log": [
@@ -441,6 +447,6 @@
   }
  ],
  "marketOk": false,
- "lastRun": "2026-12-15T03:30:36.786Z",
- "equity": 98312369
+ "lastRun": "2026-12-15T05:20:08.790Z",
+ "equity": 98262369
 }
