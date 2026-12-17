@@ -19,7 +19,7 @@
   "tradeFrom": 555,
   "tradeTo": 870
  },
- "cash": 48312369.26750002,
+ "cash": 61486132.31750002,
  "created": "2026-12-07T02:53:49.152Z",
  "positions": {
   "SAB": {
@@ -53,25 +53,8 @@
    "entryScore": 37,
    "stop": 20.2,
    "peak": 21.35,
-   "last": 20.7,
+   "last": 20.65,
    "lastScore": -1
-  },
-  "VJC": {
-   "qty": 100,
-   "avgCost": 139046.95805,
-   "buys": [
-    {
-     "date": "2026-12-14",
-     "qty": 100
-    }
-   ],
-   "entryDate": "2026-12-14",
-   "entryPrice": 138839,
-   "entryScore": 42,
-   "stop": 132.05,
-   "peak": 140,
-   "last": 133,
-   "lastScore": -9
   }
  },
  "trades": [
@@ -145,6 +128,21 @@
    "pnl": null,
    "score": 42,
    "reason": "42 điểm: Khối lượng gấp 1.8 lần TB, giá tăng: tiền vào; Mạnh hơn VN30 3.6% trong 20 phiên; MA50 trên MA200 (xu hướng dài tăng)"
+  },
+  {
+   "time": "2026-12-17T06:25:06.691Z",
+   "date": "2026-12-17",
+   "sym": "VJC",
+   "side": "BÁN",
+   "qty": 100,
+   "price": 132068,
+   "fee": 19810,
+   "tax": 13207,
+   "value": 13206780,
+   "pnl": -730933,
+   "pnlPct": -5.26,
+   "score": -21,
+   "reason": "Tín hiệu Bán (-21 điểm): MACD âm và yếu thêm (vừa cắt xuống); Giá dưới MA20"
   }
  ],
  "intraday": [
@@ -177,6 +175,12 @@
    "date": "2026-12-17",
    "equity": 97642369,
    "vnindex": 1650.1
+  },
+  {
+   "time": "2026-12-17T06:25:06.691Z",
+   "date": "2026-12-17",
+   "equity": 97471132,
+   "vnindex": 1648.62
   }
  ],
  "daily": [
@@ -230,84 +234,79 @@
   },
   {
    "date": "2026-12-17",
-   "equity": 97642369,
-   "vnindex": 1650.1,
-   "cash": 48312369
+   "equity": 97471132,
+   "vnindex": 1648.62,
+   "cash": 61486132
   }
  ],
  "baseVnindex": 1650.42,
  "startDate": "2026-12-07",
- "cooldown": {},
+ "cooldown": {
+  "VJC": "2026-12-17"
+ },
  "signals": [
   {
    "sym": "VIC",
    "score": 27,
    "lab": "Mua",
-   "price": 241.8,
-   "chg": -0.7
+   "price": 241.9,
+   "chg": -0.66
   },
   {
    "sym": "FPT",
    "score": 19,
    "lab": "Mua",
-   "price": 48.2,
-   "chg": 0.94
+   "price": 48.05,
+   "chg": 0.63
   },
   {
    "sym": "LPB",
    "score": 19,
    "lab": "Mua",
-   "price": 34.25,
-   "chg": 0.44
-  },
-  {
-   "sym": "MWG",
-   "score": 19,
-   "lab": "Mua",
-   "price": 70.3,
-   "chg": -0.14
-  },
-  {
-   "sym": "SHB",
-   "score": 19,
-   "lab": "Mua",
-   "price": 10.3,
-   "chg": 0
-  },
-  {
-   "sym": "GVR",
-   "score": 14,
-   "lab": "Theo dõi",
-   "price": 28.3,
-   "chg": 0
+   "price": 34.15,
+   "chg": 0.15
   },
   {
    "sym": "TCX",
    "score": 14,
    "lab": "Theo dõi",
-   "price": 27.65,
-   "chg": 0
+   "price": 27.55,
+   "chg": -0.36
+  },
+  {
+   "sym": "MWG",
+   "score": 9,
+   "lab": "Theo dõi",
+   "price": 70.2,
+   "chg": -0.28
   },
   {
    "sym": "GAS",
-   "score": 13,
+   "score": 1,
    "lab": "Theo dõi",
-   "price": 70.5,
-   "chg": 0.71
-  },
-  {
-   "sym": "VPB",
-   "score": 9,
-   "lab": "Theo dõi",
-   "price": 19.95,
-   "chg": 0
+   "price": 70.4,
+   "chg": 0.57
   },
   {
    "sym": "TCB",
    "score": -1,
    "lab": "Theo dõi",
-   "price": 20.7,
-   "chg": -0.24
+   "price": 20.65,
+   "chg": -0.48
+  },
+  {
+   "sym": "VPB",
+   "score": -1,
+   "lab": "Theo dõi",
+   "price": 19.85,
+   "chg": -0.5
+  },
+  {
+   "sym": "GVR",
+   "score": -2,
+   "lab": "Theo dõi",
+   "price": 28.2,
+   "chg": -0.35
   },
   {
    "sym": "SAB",
@@ -320,29 +319,29 @@
    "sym": "HPG",
    "score": -9,
    "lab": "Theo dõi",
-   "price": 19.9,
-   "chg": 0
+   "price": 19.95,
+   "chg": 0.25
   },
   {
-   "sym": "VJC",
+   "sym": "SHB",
    "score": -9,
    "lab": "Theo dõi",
-   "price": 133,
-   "chg": -1.34
+   "price": 10.2,
+   "chg": -0.97
   },
   {
    "sym": "VNM",
    "score": -9,
    "lab": "Theo dõi",
-   "price": 51.9,
-   "chg": -0.76
+   "price": 52,
+   "chg": -0.57
   },
   {
    "sym": "ACB",
    "score": -19,
    "lab": "Bán bớt",
-   "price": 19.6,
-   "chg": -0.51
+   "price": 19.55,
+   "chg": -0.76
   },
   {
    "sym": "BID",
@@ -359,39 +358,46 @@
    "chg": 0
   },
   {
+   "sym": "VJC",
+   "score": -21,
+   "lab": "Bán bớt",
+   "price": 132.2,
+   "chg": -1.93
+  },
+  {
    "sym": "VPL",
    "score": -21,
    "lab": "Bán bớt",
-   "price": 93.4,
-   "chg": -2.91
+   "price": 92.9,
+   "chg": -3.43
   },
   {
    "sym": "BSR",
    "score": -27,
    "lab": "Bán bớt",
-   "price": 21.05,
-   "chg": 0.48
+   "price": 20.95,
+   "chg": 0
   },
   {
    "sym": "STB",
    "score": -27,
    "lab": "Bán bớt",
-   "price": 69.7,
-   "chg": 0.14
+   "price": 69.6,
+   "chg": 0
   },
   {
    "sym": "CTG",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 29.7,
-   "chg": -0.34
+   "price": 29.65,
+   "chg": -0.5
   },
   {
    "sym": "VHM",
    "score": -29,
    "lab": "Bán bớt",
-   "price": 55.7,
-   "chg": -2.28
+   "price": 55.9,
+   "chg": -1.93
   },
   {
    "sym": "VIB",
@@ -404,22 +410,15 @@
    "sym": "HDB",
    "score": -31,
    "lab": "Bán bớt",
-   "price": 20.45,
-   "chg": -0.73
+   "price": 20.4,
+   "chg": -0.97
   },
   {
    "sym": "SSI",
    "score": -34,
    "lab": "Bán bớt",
-   "price": 18.5,
-   "chg": 0
-  },
-  {
-   "sym": "VCB",
-   "score": -37,
-   "lab": "Bán",
-   "price": 47,
-   "chg": -0.53
+   "price": 18.45,
+   "chg": -0.27
   },
   {
    "sym": "MSN",
@@ -429,13 +428,6 @@
    "chg": -0.45
   },
   {
-   "sym": "SSB",
-   "score": -39,
-   "lab": "Bán",
-   "price": 14.75,
-   "chg": -0.34
-  },
-  {
    "sym": "VRE",
    "score": -39,
    "lab": "Bán",
@@ -443,11 +435,25 @@
    "chg": -0.65
   },
   {
+   "sym": "VCB",
+   "score": -47,
+   "lab": "Bán",
+   "price": 46.95,
+   "chg": -0.63
+  },
+  {
    "sym": "MCH",
    "score": -49,
    "lab": "Bán",
-   "price": 120.8,
-   "chg": 0.67
+   "price": 120.5,
+   "chg": 0.42
+  },
+  {
+   "sym": "SSB",
+   "score": -49,
+   "lab": "Bán",
+   "price": 14.65,
+   "chg": -1.01
   }
  ],
  "log": [
@@ -474,9 +480,13 @@
   {
    "time": "2026-12-14T07:30:54.499Z",
    "msg": "MUA 100 VJC giá 138.839 (42 điểm)"
+  },
+  {
+   "time": "2026-12-17T06:25:06.691Z",
+   "msg": "BÁN 100 VJC giá 132.068: Tín hiệu Bán (-21 điểm): MACD âm và yếu thêm (vừa cắt xuống); Giá dưới MA20"
   }
  ],
  "marketOk": false,
- "lastRun": "2026-12-17T05:39:27.969Z",
- "equity": 97642369
+ "lastRun": "2026-12-17T06:25:06.691Z",
+ "equity": 97471132
 }
