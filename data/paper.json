@@ -37,7 +37,7 @@
    "stop": 43.55,
    "peak": 45.3,
    "last": 43.9,
-   "lastScore": -1
+   "lastScore": 60
   },
   "LPB": {
    "qty": 500,
@@ -211,6 +211,12 @@
    "date": "2026-12-25",
    "equity": 94822101,
    "vnindex": 1573.14
+  },
+  {
+   "time": "2026-12-25T15:38:45.149Z",
+   "date": "2026-12-25",
+   "equity": 94822101,
+   "vnindex": 1573.14
   }
  ],
  "daily": [
@@ -310,6 +316,13 @@
  "cooldown": {},
  "signals": [
   {
+   "sym": "SAB",
+   "score": 60,
+   "lab": "Mua mạnh",
+   "price": 43.9,
+   "chg": 6.36
+  },
+  {
    "sym": "VJC",
    "score": 47,
    "lab": "Mua mạnh",
@@ -336,13 +349,6 @@
    "lab": "Theo dõi",
    "price": 12.95,
    "chg": 2.37
-  },
-  {
-   "sym": "SAB",
-   "score": -1,
-   "lab": "Theo dõi",
-   "price": 43.9,
-   "chg": -0.9
   },
   {
    "sym": "STB",
@@ -575,6 +581,6 @@
   }
  ],
  "marketOk": false,
- "lastRun": "2026-12-25T08:37:29.645Z",
+ "lastRun": "2026-12-25T15:38:45.149Z",
  "equity": 94822101
 }
